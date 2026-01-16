@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>算术打飞机小游戏 🎮</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏选择界面 -->
+    <div id="gameModeScreen" class="screen active">
+        <div class="container">
+            <h1 class="title">🌟 算术打飞机小游戏 🌟</h1>
+            <p class="subtitle">选择你喜欢的游戏玩法吧！</p>
+            <div class="mode-buttons">
+                <button class="mode-btn" data-mode="add-sub">➕➖ 加减法游戏</button>
+                <button class="mode-btn" data-mode="mul-div">✖️➗ 乘除法游戏</button>
+                <button class="mode-btn" data-mode="mixed">🎯 混合游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置界面 -->
+    <div id="settingsScreen" class="screen">
+        <div class="container">
+            <h2 class="title">游戏设置 ⚙️</h2>
+            <div class="settings-form">
+                <div class="setting-item">
+                    <label for="numberRange">数字范围（多少以内）：</label>
+                    <input type="number" id="numberRange" min="10" max="100" value="20" />
+                </div>
+                <div class="setting-item">
+                    <label for="timeLimit">每局倒计时（分钟）：</label>
+                    <input type="number" id="timeLimit" min="1" max="10" value="2" step="0.5" />
+                </div>
+                <div class="setting-item">
+                    <label for="questionCount">题目数量：</label>
+                    <input type="number" id="questionCount" min="5" max="50" value="10" />
+                </div>
+                <button id="startGameBtn" class="start-btn">🚀 开始游戏！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="gameScreen" class="screen">
+        <button id="backToMenuBtn" class="refresh-btn">🔄</button>
+        <div class="game-header">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">打中数：</span>
+                    <span id="hitCount" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">未打中：</span>
+                    <span id="missCount" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">时间：</span>
+                    <span id="timer" class="stat-value">2:00</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div id="fallingQuestions" class="falling-questions-container"></div>
+            <div id="bullets" class="bullets-container"></div>
+            
+            <div class="question-panel">
+                <div class="answer-input-section">
+                    <div class="answer-display">
+                        <span class="answer-label">答案：</span>
+                        <input type="text" id="answerInput" class="answer-input" placeholder="输入答案" readonly />
+                    </div>
+                    <div class="number-keyboard">
+                        <button class="key-btn" data-key="1">1</button>
+                        <button class="key-btn" data-key="2">2</button>
+                        <button class="key-btn" data-key="3">3</button>
+                        <button class="key-btn" data-key="4">4</button>
+                        <button class="key-btn" data-key="5">5</button>
+                        <button class="key-btn" data-key="6">6</button>
+                        <button class="key-btn" data-key="7">7</button>
+                        <button class="key-btn" data-key="8">8</button>
+                        <button class="key-btn" data-key="9">9</button>
+                        <button class="key-btn" data-key="0">0</button>
+                        <button class="key-btn delete-btn" id="deleteBtn">删除</button>
+                        <button class="key-btn submit-btn" id="submitBtn">确定</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏结束界面 -->
+    <div id="gameOverScreen" class="screen">
+        <div class="container">
+            <h2 id="gameOverTitle" class="title">🎉 游戏结束！</h2>
+            <div id="rewardMessage" class="reward-message"></div>
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span class="final-label">打中数：</span>
+                    <span id="finalHitCount" class="final-value">0</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-label">未打中：</span>
+                    <span id="finalMissCount" class="final-value">0</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-label">准确率：</span>
+                    <span id="accuracy" class="final-value">0%</span>
+                </div>
+            </div>
+            <div id="wrongQuestionsList" class="wrong-questions-list"></div>
+            <div class="game-over-buttons">
+                <button id="playAgainBtn" class="play-again-btn">再玩一次 🎮</button>
+                <button id="backToMenuBtn2" class="back-btn">返回菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
